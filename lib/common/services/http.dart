@@ -29,6 +29,7 @@ class WPHttpService extends GetxService {
     _dio = Dio(options);
 
     // 拦截器
+    _dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
     _dio.interceptors.add(RequestInterceptors());
   }
 
@@ -36,14 +37,12 @@ class WPHttpService extends GetxService {
     String url, {
     Map<String, dynamic>? params,
     Options? options,
-    CancelToken? cancelToken,
   }) async {
     Options requestOptions = options ?? Options();
     Response response = await _dio.get(
       url,
       queryParameters: params,
       options: requestOptions,
-      cancelToken: cancelToken,
     );
     return response;
   }
@@ -52,14 +51,12 @@ class WPHttpService extends GetxService {
     String url, {
     dynamic data,
     Options? options,
-    CancelToken? cancelToken,
   }) async {
     var requestOptions = options ?? Options();
     Response response = await _dio.post(
       url,
       data: data ?? {},
       options: requestOptions,
-      cancelToken: cancelToken,
     );
     return response;
   }
@@ -68,14 +65,12 @@ class WPHttpService extends GetxService {
     String url, {
     dynamic data,
     Options? options,
-    CancelToken? cancelToken,
   }) async {
     var requestOptions = options ?? Options();
     Response response = await _dio.put(
       url,
       data: data ?? {},
       options: requestOptions,
-      cancelToken: cancelToken,
     );
     return response;
   }
@@ -84,14 +79,12 @@ class WPHttpService extends GetxService {
     String url, {
     dynamic data,
     Options? options,
-    CancelToken? cancelToken,
   }) async {
     var requestOptions = options ?? Options();
     Response response = await _dio.delete(
       url,
       data: data ?? {},
       options: requestOptions,
-      cancelToken: cancelToken,
     );
     return response;
   }
